@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../../Services/api";
 import { toast } from "sonner";
-import { FormCliente } from "./FormCliente"; // Importação do novo formulário
+import { FormCliente } from "./FormCliente";
 
 export function Clientes() {
   const [clientes, setClientes] = useState([]);
@@ -26,15 +26,22 @@ export function Clientes() {
       return;
     }
 
-    if (window.confirm(`Excluir a fazenda ${nomeFazenda} do sistema?`)) {
-      try {
-        await api.delete(`/clientes/${id}`);
-        toast.success("Cliente removido com sucesso!");
-        carregarDados();
-      } catch (error) {
-        toast.error("Erro ao excluir cliente.");
-      }
-    }
+    toast(`Excluir a fazenda ${nomeFazenda}?`, {
+      description: "Essa ação não pode ser desfeita.",
+      duration: 8000,
+      action: {
+        label: "Excluir",
+        onClick: async () => {
+          try {
+            await api.delete(`/clientes/${id}`);
+            toast.success("Cliente removido com sucesso!");
+            carregarDados();
+          } catch (error) {
+            toast.error("Erro ao excluir cliente.");
+          }
+        },
+      },
+    });
   }
 
   return (
@@ -43,30 +50,54 @@ export function Clientes() {
         Painel de Clientes
       </h1>
 
-      {/* Reintegrando o formulário para Jadean e Joancélio */}
       <FormCliente onClienteCadastrado={carregarDados} />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {clientes.map((cliente) => (
-          <div
-            key={cliente.id}
-            className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex justify-between items-start hover:shadow-md transition-shadow"
-          >
-            <div>
-              <h2 className="text-xl font-bold text-gray-800">
-                {cliente.nomeFazenda}
-              </h2>
-              <p className="text-gray-500 text-sm">{cliente.proprietario}</p>
-            </div>
+       {clientes.map((cliente) => {
 
-            <button
-              onClick={() => excluirCliente(cliente.id, cliente.nomeFazenda)}
-              className="bg-red-50 text-red-600 px-3 py-1 rounded-md text-xs font-bold hover:bg-red-600 hover:text-white transition-all"
-            >
-              Excluir
-            </button>
-          </div>
-        ))}
+  // 📌 Filtra vendas desse cliente
+  const vendasDoCliente = vendas.filter(
+    (v) => v.clienteNome === cliente.nomeFazenda
+  );
+
+  // 📌 Soma o valor total
+  const totalGasto = vendasDoCliente.reduce(
+    (acc, v) => acc + v.valorTotal,
+    0
+  );
+
+  return (
+    <div
+      key={cliente.id}
+      className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex justify-between items-start hover:shadow-md transition-shadow"
+    >
+      <div>
+        <h2 className="text-xl font-bold text-gray-800">
+          {cliente.nomeFazenda}
+        </h2>
+
+        <p className="text-gray-500 text-sm">
+          {cliente.proprietario}
+        </p>
+
+        {/* 🆕 NOVAS INFORMAÇÕES */}
+        <div className="mt-3 text-sm font-medium text-green-700 bg-green-50 p-2 rounded-lg">
+          <p>🛒 Compras: {vendasDoCliente.length}</p>
+          <p>💰 Total gasto: R$ {totalGasto.toFixed(2)}</p>
+        </div>
+      </div>
+
+      <button
+        onClick={() =>
+          excluirCliente(cliente.id, cliente.nomeFazenda)
+        }
+        className="bg-red-50 text-red-600 px-3 py-1 rounded-md text-xs font-bold hover:bg-red-600 hover:text-white transition-all"
+      >
+        Excluir
+      </button>
+    </div>
+  );
+})}
       </div>
     </div>
   );

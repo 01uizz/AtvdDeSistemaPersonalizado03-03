@@ -3,42 +3,66 @@
     {
       "id": "1",
       "nomeFazenda": "Fazenda Boa Vista",
-      "cidade": "Muriaé"
+      "proprietario": "João Silva",
+      "cidade": "Muriaé",
+      "whatsapp": "(32) 99911-0001",
+      "email": "boavista@email.com"
     },
     {
       "id": "2",
       "nomeFazenda": "Sítio do Cedro",
-      "cidade": "Miraí"
+      "proprietario": "Carlos Mendes",
+      "cidade": "Miraí",
+      "whatsapp": "(32) 99922-0002",
+      "email": "cedro@email.com"
     },
     {
       "id": "1303",
       "nomeFazenda": "fazenda teste",
-      "cidade": "Muriaé"
+      "proprietario": "Teste da Silva",
+      "cidade": "Muriaé",
+      "whatsapp": "(32) 99933-0003",
+      "email": "teste@email.com"
     },
     {
       "id": "9c6d",
       "nomeFazenda": "sdfsdf",
-      "cidade": "sfsdfsdfsdf"
+      "proprietario": "Fulano",
+      "cidade": "sfsdfsdfsdf",
+      "whatsapp": "(32) 99944-0004",
+      "email": "fulano@email.com"
     },
     {
       "id": "7858",
       "nomeFazenda": "sdfdsfdsf",
-      "cidade": "sdfsdfsdfsd"
+      "proprietario": "Ciclano",
+      "cidade": "sdfsdfsdfsd",
+      "whatsapp": "(32) 99955-0005",
+      "email": "ciclano@email.com"
     },
     {
       "id": "78bf",
       "nomeFazenda": "reinaldo",
-      "cidade": "teste"
+      "proprietario": "Reinaldo Souza",
+      "cidade": "teste",
+      "whatsapp": "(32) 99966-0006",
+      "email": "reinaldo@email.com"
     },
     {
       "id": "b431",
       "nomeFazenda": "xxxxxxxxxx",
-      "cidade": "xxxxxxxxxxxxx"
+      "proprietario": "Produtor X",
+      "cidade": "xxxxxxxxxxxxx",
+      "whatsapp": "(32) 99977-0007",
+      "email": "produtorx@email.com"
     },
     {
       "id": "61ba",
       "nomeFazenda": "Diegão",
-      "cidade": "Muriaé"
+      "proprietario": "Diego Martins",
+      "cidade": "Muriaé",
+      "whatsapp": "(32) 99988-0008",
+      "email": "diegao@email.com"
     }
   ],
   "produtos": [
@@ -53,6 +77,18 @@
       "nome": "Semente de Milho (Saco 20kg)",
       "preco": 420,
       "estoque": 15
+    },
+    {
+      "id": "0ead",
+      "nome": "cseyry",
+      "preco": 555,
+      "estoque": 200
+    },
+    {
+      "id": "8429",
+      "nome": "Sim ",
+      "preco": 10000,
+      "estoque": 2
     }
   ],
   "vendas": [
@@ -69,6 +105,14 @@
       "produtoNome": "Fertilizante NPK 10-10-10",
       "quantidade": 3,
       "valorTotal": 450,
+      "data": "03/03/2026"
+    },
+    {
+      "id": "66b3",
+      "clienteNome": "sdfdsfdsf",
+      "produtoNome": "cseyry",
+      "quantidade": 1,
+      "valorTotal": 555,
       "data": "03/03/2026"
     }
   ],
